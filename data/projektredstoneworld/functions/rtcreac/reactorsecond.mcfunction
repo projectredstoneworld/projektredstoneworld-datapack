@@ -115,7 +115,9 @@ execute if score #rtcreactorpowered info matches 0 run function projektredstonew
 # #rtcreactorauxinput should be set from wherever turbine power is split up from, #rtcreactorauxload is the load on the aux battery. Both should be in megawatts
 scoreboard players operation #rtcreactorauxwattage info = #rtcreactorauxinput info
 execute if score #rtcreactorauxallow info matches 1 run scoreboard players operation #rtcreactorauxwattage info -= #rtcreactorauxload info
-# Block watts if full
+# Block watts if full and move extra supply to Earth power to prevent a grid sin
+scoreboard players set #earthpower info 0
+execute if score #rtcreactorauxwattage info matches 1.. if score #rtcreactorauxvoltpercent info matches 10000.. run scoreboard players operation #earthpower info = #rtcreactorauxwattage info
 execute if score #rtcreactorauxwattage info matches 1.. if score #rtcreactorauxvoltpercent info matches 10000.. run scoreboard players set #rtcreactorauxwattage info 0
 execute if score #rtcreactorauxwattage info matches ..-1 if score #rtcreactorauxvoltpercent info matches ..0 run scoreboard players set #rtcreactorauxwattage info 0
 # Commented out till done
