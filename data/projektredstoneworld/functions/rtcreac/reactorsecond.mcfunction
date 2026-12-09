@@ -108,6 +108,7 @@ execute if score #rtcreactorstability info matches 100 if score #rtcreactorcoret
 # ==== CALCULATE POWER DIST ====
 function projektredstoneworld:rtcreac/distributeturbine
 function projektredstoneworld:rtcreac/auxload
+function projektredstoneworld:rtcreac/rwgridcontroller
 execute if score #rtcreactorpowered info matches 1 run bossbar set minecraft:rtcdiesel visible false
 execute if score #rtcreactorpowered info matches 0 run function projektredstoneworld:rtcreac/generators
 
