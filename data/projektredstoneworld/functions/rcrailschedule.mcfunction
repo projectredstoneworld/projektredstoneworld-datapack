@@ -74,3 +74,7 @@ execute in overworld as @a[scores={rtcreconnect=1..}] at @s run function projekt
 effect give @a[tag=rtcm] saturation 15 255 true
 
 execute as @a run function projektredstoneworld:rtcfoodeffects
+
+
+# Grid!
+function projektredstoneworld:rtcreac/rwgridcontroller
