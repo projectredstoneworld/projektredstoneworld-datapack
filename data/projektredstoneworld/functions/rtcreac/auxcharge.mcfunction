@@ -5,7 +5,9 @@
 # Voltage is being used as a range 0 to 10000 to represent the percentage to charge, real voltage value is based on 100% = 500 kV
 # V = Vmax - V
 scoreboard players set #rtcreactorintermediate info 10000
-scoreboard players operation #rtcreactorintermediate info -= #rtcreactorauxvoltpercent info
+scoreboard players operation #rtcreactorintermediate2 info = #rtcreactorauxvoltpercent info
+scoreboard players operation #rtcreactorintermediate2 info /= 2 CONSTANTS
+scoreboard players operation #rtcreactorintermediate info -= #rtcreactorintermediate2 info
 # Make sure we arent full!
 # execute unless score #rtcreactorintermediate info matches 1.. run return fail
 

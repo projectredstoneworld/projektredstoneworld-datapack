@@ -1,9 +1,12 @@
 # The central grid controller for the world, this will handle power distribution from both Dos and Blakewood reactors. The Blakewood(RTC) reactor already has some distribution determined by distributeturbine.mcfunction
-
+scoreboard players set #rtcreactorloadctrl info 0
 # Make sure RTC Reactor is processing if anything is offline
+execute unless score #rtcpower info matches 1.. run scoreboard players set #rtcreactorloadctrl info 1
 execute unless score #rtcpower info matches 1.. run forceload add 81 597
+execute unless score #fipower info matches 1.. run scoreboard players set #rtcreactorloadctrl info 1
 execute unless score #fipower info matches 1.. run forceload add 81 597
 #execute unless score #blakewoodpower info matches 1.. run forceload add 81 597 Currently does not go to any relevant sectors
+execute unless score #dosbackuppower info matches 1.. unless score #reactortemp info matches 300..1400 run scoreboard players set #rtcreactorloadctrl info 1
 execute unless score #dosbackuppower info matches 1.. unless score #reactortemp info matches 300..1400 run forceload add 81 597
 
 # Calculate FI Power if RTC is online from aux battery and we have dos reactor
